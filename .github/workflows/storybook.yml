@@ -1,5 +1,6 @@
-# Builds the component Storybook and publishes it to GitHub Pages.
-# Live at https://techlead-npn.github.io/design-system/
+# Builds the component Storybook and the Theme Market gallery and publishes both to GitHub Pages.
+# Storybook:    https://techlead-npn.github.io/design-system/
+# Theme Market: https://techlead-npn.github.io/design-system/themes/
 name: Publish Storybook
 
 on:
@@ -9,6 +10,7 @@ on:
       - 'components/**'
       - 'foundations/tokens/**'
       - 'themes/**'
+      - 'theme-gallery/**'
       - '.github/workflows/storybook.yml'
   workflow_dispatch:
 
@@ -31,7 +33,9 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: components/package-lock.json
+          cache-dependency-path: |
+            components/package-lock.json
+            theme-gallery/package-lock.json
       - name: Install
         working-directory: components
         run: npm ci
@@ -41,6 +45,15 @@ jobs:
       - name: Build Storybook
         working-directory: components
         run: npm run build-storybook
+      - name: Install Theme Market
+        working-directory: theme-gallery
+        run: npm ci
+      - name: Typecheck Theme Market
+        working-directory: theme-gallery
+        run: npm run typecheck
+      - name: Build Theme Market into Storybook's /themes/
+        working-directory: theme-gallery
+        run: npx vite build --base=/design-system/themes/ --outDir ../components/storybook-static/themes --emptyOutDir
       - uses: actions/upload-pages-artifact@v3
         with:
           path: components/storybook-static

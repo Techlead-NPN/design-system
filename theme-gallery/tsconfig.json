@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "target": "ES2022", "lib": ["ES2022", "DOM", "DOM.Iterable"], "module": "ESNext", "moduleResolution": "bundler",
+    "jsx": "react-jsx", "strict": true, "noEmit": true, "skipLibCheck": true, "allowImportingTsExtensions": true,
+    "types": ["vite/client"],
+    "baseUrl": ".", "paths": { "@ds": ["../components/src/index.ts"], "react": ["./node_modules/@types/react"], "react/*": ["./node_modules/@types/react/*"], "@tabler/icons-react": ["./node_modules/@tabler/icons-react"] }
+  },
+  "include": ["src"]
+}
