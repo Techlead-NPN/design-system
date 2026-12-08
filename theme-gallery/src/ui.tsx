@@ -2,6 +2,8 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import type { HTMLAttributes, ReactNode } from 'react'
 import { exportCss } from './themes'
 import type { Theme } from './themes'
+import { PAGES } from './PortalFrame'
+import type { PageId } from './PortalFrame'
 
 export { fontLabel as fontName } from './themes'
 
@@ -59,5 +61,27 @@ export function Orb({ t, size = 20 }: { t: Theme; size?: number }) {
     <span data-theme={t.id} className="relative block shrink-0 rounded-infinite border border-primary" style={{ width: size, height: size, background: 'var(--bg-secondary)' }}>
       <span className="absolute inset-[22%] rounded-infinite" style={{ background: 'var(--bg-accent-indigo)' }} />
     </span>
+  )
+}
+
+/** Home / E-Approval switch for the E-Approval preview. Stops clicks from reaching a clickable card behind it. */
+export function PageSwitch({ value, onChange, dark = false }: { value: PageId; onChange: (p: PageId) => void; dark?: boolean }) {
+  return (
+    <div role="tablist" aria-label="E-Approval page" onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}
+      className="inline-flex gap-0.5 rounded-infinite p-0.5 shadow-sm"
+      style={dark ? { background: 'rgb(255 255 255 / 0.08)', border: '1px solid rgb(255 255 255 / 0.12)' } : { background: 'var(--bg-primary)', border: '1px solid var(--border-primary-subtle)' }}>
+      {PAGES.map((p) => {
+        const on = p.id === value
+        return (
+          <button key={p.id} type="button" role="tab" aria-selected={on} onClick={() => onChange(p.id)}
+            className="cursor-pointer rounded-infinite px-3 py-1 text-body-mini-semibold transition"
+            style={on
+              ? (dark ? { background: 'var(--zinc-50)', color: 'var(--zinc-950)' } : { background: 'var(--bg-accent-indigo)', color: 'var(--text-primary-inverse)' })
+              : { color: dark ? 'var(--zinc-400)' : 'var(--text-secondary)' }}>
+            {p.path}
+          </button>
+        )
+      })}
+    </div>
   )
 }

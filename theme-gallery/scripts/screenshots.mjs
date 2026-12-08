@@ -46,14 +46,20 @@ const openTheme = async (name) => {
 }
 const tab = (label) => page.locator('[role=dialog] button', { hasText: new RegExp(`^${label}$`) }).click()
 
-await openTheme('Duo')
-await shot('4-preview-app-duo')
-await tab('Components'); await settle(); await shot('5-preview-components-duo')
-await tab('AI prompt'); await settle(800); await shot('6-preview-ai-prompt-duo')
-await page.keyboard.press('Escape')
-
-await openTheme('PayGenix')
-await tab('Components'); await settle(); await shot('7-preview-components-paygenix')
-await page.keyboard.press('Escape')
+// Two E-Approval pages per theme, then Duo's components and prompt.
+let n = 4
+for (const name of ['Classic', 'Duo', 'PayGenix']) {
+  await openTheme(name)
+  for (const p of ['/home', '/e-approval']) {
+    await tab(p); await settle(2000)
+    await shot(`${n++}-${name.toLowerCase()}${p.replace('/', '-')}`)
+  }
+  if (name === 'Duo') {
+    await tab('Components'); await settle(); await shot(`${n++}-duo-components`)
+    await tab('AI prompt'); await settle(800); await shot(`${n++}-duo-ai-prompt`)
+  }
+  await page.keyboard.press('Escape')
+  await settle(500)
+}
 
 await browser.close()

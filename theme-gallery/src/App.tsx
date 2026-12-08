@@ -4,12 +4,13 @@ import {
   IconSearch, IconSparkles, IconSun, IconTerminal2, IconWand,
 } from '@tabler/icons-react'
 import { DSBadge, DSButton, DSIconButton, DSTextInput, DSToast } from '@ds'
-import { PortalFrame, PORTAL_H, PORTAL_W } from './PortalFrame'
+import { PAGES, PortalFrame, PORTAL_H, PORTAL_W } from './PortalFrame'
+import type { PageId } from './PortalFrame'
 import { Detail } from './Detail'
 import { buildPrompt } from './prompt'
 import { allThemesCss, themes } from './themes'
 import type { Theme } from './themes'
-import { BrowserFrame, Clickable, Orb, Scaled, copyTheme, fontName } from './ui'
+import { BrowserFrame, Clickable, Orb, PageSwitch, Scaled, copyTheme, fontName } from './ui'
 
 const byId = (id: string) => themes.find((t) => t.id === id)!
 
@@ -17,8 +18,9 @@ type Copied = { id: string; kind: 'prompt' | 'css' } | null
 
 /* ------------------------------------------------------------------ hero */
 
-function Hero({ onOpen, onPrompt, copied }: { onOpen: (id: string) => void; onPrompt: (t: Theme) => void; copied: Copied }) {
+function Hero({ onOpen, onPrompt, copied }: { onOpen: (id: string, page?: PageId) => void; onPrompt: (t: Theme) => void; copied: Copied }) {
   const [active, setActive] = useState('duo')
+  const [page, setPage] = useState<PageId>('home')
   const [auto, setAuto] = useState(true)
   const t = byId(active)
 
@@ -82,13 +84,14 @@ function Hero({ onOpen, onPrompt, copied }: { onOpen: (id: string) => void; onPr
         <div className="float-in relative mx-auto mt-10 max-w-[1180px]" style={{ animationDelay: '400ms' }} onMouseEnter={() => setAuto(false)}>
           <div className="absolute -inset-4 rounded-24 opacity-60 blur-2xl transition-[background] duration-1000" style={{ background: `color-mix(in srgb, var(--${t.accent}-500) 30%, transparent)` }} />
           <div data-theme={t.id} className="theme-scope relative text-left">
-            <BrowserFrame url={`e-approval.techlead.co/home · ${t.name}`} className="shadow-xl">
-              <Scaled width={PORTAL_W} height={PORTAL_H}><PortalFrame theme={t} /></Scaled>
+            <BrowserFrame url={`e-approval.techlead.co${PAGES.find((p) => p.id === page)!.path} · ${t.name}`} className="shadow-xl">
+              <Scaled width={PORTAL_W} height={PORTAL_H}><PortalFrame theme={t} page={page} /></Scaled>
             </BrowserFrame>
           </div>
           <div className="relative mt-5 flex flex-wrap items-center justify-center gap-3 text-body-small-regular" style={muted}>
+            <PageSwitch dark value={page} onChange={(p) => { setAuto(false); setPage(p) }} />
             <span><b style={ink}>{t.name}</b> · {t.mode} · {fontName(t)} · {t.shape} corners</span>
-            <button type="button" onClick={() => onOpen(t.id)} className="inline-flex cursor-pointer items-center gap-1 underline-offset-4 hover:underline" style={ink}>Open full preview <IconArrowRight size={14} /></button>
+            <button type="button" onClick={() => onOpen(t.id, page)} className="inline-flex cursor-pointer items-center gap-1 underline-offset-4 hover:underline" style={ink}>Open full preview <IconArrowRight size={14} /></button>
           </div>
         </div>
       </div>
@@ -99,19 +102,23 @@ function Hero({ onOpen, onPrompt, copied }: { onOpen: (id: string) => void; onPr
 /* ------------------------------------------------------------------ cards */
 
 function ThemeCard({ t, i, onOpen, onPrompt, onCss, onTry, copied, trying }: {
-  t: Theme; i: number; onOpen: () => void; onPrompt: () => void; onCss: () => void; onTry: () => void; copied: Copied; trying: boolean
+  t: Theme; i: number; onOpen: (page: PageId) => void; onPrompt: () => void; onCss: () => void; onTry: () => void; copied: Copied; trying: boolean
 }) {
   const did = (k: 'prompt' | 'css') => copied?.id === t.id && copied.kind === k
+  const [page, setPage] = useState<PageId>('home')
   return (
     <article data-theme={t.id} className="theme-scope float-in group flex flex-col rounded-24 border border-primary-subtle p-3 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl" style={{ animationDelay: `${(i % 6) * 60}ms` }}>
-      <Clickable onClick={onOpen} aria-label={`Open live preview of ${t.name}`} className="relative cursor-pointer overflow-hidden rounded-16 border border-primary-subtle">
+      <div className="relative">
+      <Clickable onClick={() => onOpen(page)} aria-label={`Open live preview of ${t.name}`} className="relative cursor-pointer overflow-hidden rounded-16 border border-primary-subtle">
         <div className="transition duration-500 group-hover:scale-[1.015]">
-          <Scaled width={PORTAL_W} height={PORTAL_H}><PortalFrame theme={t} lazy /></Scaled>
+          <Scaled width={PORTAL_W} height={PORTAL_H}><PortalFrame theme={t} page={page} lazy /></Scaled>
         </div>
         <div className="absolute inset-0 flex items-end justify-center bg-linear-to-t from-[rgb(0_0_0/0.45)] to-transparent to-50% pb-5 opacity-0 transition duration-300 group-hover:opacity-100">
           <span className="flex items-center gap-1.5 rounded-infinite bg-primary px-4 py-2 text-body-small-semibold text-primary shadow-lg"><IconEye size={16} /> Open live preview</span>
         </div>
       </Clickable>
+      <div className="absolute top-2 right-2"><PageSwitch value={page} onChange={setPage} /></div>
+      </div>
 
       <div className="flex flex-1 flex-col gap-4 px-2 pt-5 pb-2">
         <div className="flex items-start gap-3">
@@ -193,6 +200,8 @@ export function App() {
   const [site, setSite] = useState('classic')
   const [q, setQ] = useState('')
   const [open, setOpen] = useState<string | null>(null)
+  const [openPage, setOpenPage] = useState<PageId>('home')
+  const openAt = (id: string, page: PageId = 'home') => { setOpenPage(page); setOpen(id) }
   const [copied, setCopied] = useState<Copied>(null)
   const [toast, setToast] = useState<{ title: string; body: string } | null>(null)
 
@@ -233,7 +242,7 @@ export function App() {
           </div>
         </nav>
 
-        <Hero onOpen={setOpen} onPrompt={copyPrompt} copied={copied} />
+        <Hero onOpen={openAt} onPrompt={copyPrompt} copied={copied} />
 
         <main id="themes" className="mx-auto max-w-[1320px] scroll-mt-16 px-6 py-24">
           <div className="mb-10 flex flex-wrap items-end gap-6">
@@ -250,7 +259,7 @@ export function App() {
           ) : (
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {list.map((t, i) => (
-                <ThemeCard key={t.id} t={t} i={i} onOpen={() => setOpen(t.id)} onPrompt={() => copyPrompt(t)} onCss={() => copyCss(t)}
+                <ThemeCard key={t.id} t={t} i={i} onOpen={(page) => openAt(t.id, page)} onPrompt={() => copyPrompt(t)} onCss={() => copyCss(t)}
                   onTry={() => setSite(t.id)} copied={copied} trying={site === t.id} />
               ))}
             </div>
@@ -276,7 +285,7 @@ export function App() {
         </div>
       </div>
 
-      {open && <Detail t={byId(open)} onClose={() => setOpen(null)} onPick={setOpen} onPrompt={() => copyPrompt(byId(open))} onCss={() => copyCss(byId(open))} copied={copied} />}
+      {open && <Detail key={openPage} startTab={openPage} t={byId(open)} onClose={() => setOpen(null)} onPick={setOpen} onPrompt={() => copyPrompt(byId(open))} onCss={() => copyCss(byId(open))} copied={copied} />}
 
       {toast && (
         <div className="fixed right-6 bottom-24 z-[60] float-in" data-theme={site}>

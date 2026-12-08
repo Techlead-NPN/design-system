@@ -2,15 +2,25 @@ import { useEffect, useState } from 'react'
 import { fontsHref, themeTokens } from './themes'
 import type { Theme } from './themes'
 
-/* The real Portal 2.0 /home page, snapshotted 1:1 by scripts/snapshot-portal.mjs
+/* Real E-Approval pages, snapshotted 1:1 by scripts/snapshot-portal.mjs
  * (DOM + compiled CSS). Each theme is overlaid as CSS variables, so the page is
  * pixel-identical to Portal under "Classic" and re-skinned otherwise. */
 
 export const PORTAL_W = 1440
 export const PORTAL_H = 900
 
-let snapshot: Promise<string> | null = null
-const loadSnapshot = () => (snapshot ??= fetch(`${import.meta.env.BASE_URL}portal-home.html`).then((r) => r.text()))
+/** Pages snapshotted from E-Approval. Keep in sync with PAGES in scripts/snapshot-portal.mjs. */
+export const PAGES = [
+  { id: 'home', label: 'Home', path: '/home' },
+  { id: 'e-approval', label: 'E-Approval', path: '/e-approval' },
+] as const
+export type PageId = (typeof PAGES)[number]['id']
+
+const snapshots = new Map<PageId, Promise<string>>()
+const loadSnapshot = (page: PageId) => {
+  if (!snapshots.has(page)) snapshots.set(page, fetch(`${import.meta.env.BASE_URL}portal-${page}.html`).then((r) => r.text()))
+  return snapshots.get(page)!
+}
 
 // Portal's own radius variables (it predates the theme files). Soft (Duo) follows the theme's card radius.
 const portalRadius: Record<Theme['shape'], Record<string, string>> = {
@@ -35,14 +45,14 @@ html, body, #root { background: var(--bg-secondary) !important; color-scheme: ${
 #root, #root *:not(svg):not(svg *) { font-family: ${themeTokens(t)['--theme-font']} !important; }`
 }
 
-export function PortalFrame({ theme, lazy = false }: { theme: Theme; lazy?: boolean }) {
-  const [html, setHtml] = useState<string | null>(null)
-  useEffect(() => { loadSnapshot().then(setHtml) }, [])
-  if (!html) return <div className="bg-secondary" style={{ width: PORTAL_W, height: PORTAL_H }} />
-  const doc = html.replace('<style id="theme-css"></style>',
+export function PortalFrame({ theme, page = 'home', lazy = false }: { theme: Theme; page?: PageId; lazy?: boolean }) {
+  const [html, setHtml] = useState<{ page: PageId; text: string } | null>(null)
+  useEffect(() => { let live = true; loadSnapshot(page).then((text) => live && setHtml({ page, text })); return () => { live = false } }, [page])
+  if (!html || html.page !== page) return <div className="bg-secondary" style={{ width: PORTAL_W, height: PORTAL_H }} />
+  const doc = html.text.replace('<style id="theme-css"></style>',
     `<link rel="stylesheet" href="${fontsHref(theme)}" /><style id="theme-css">${portalThemeCss(theme)}</style>`)
   return (
-    <iframe title={`Portal home — ${theme.name}`} srcDoc={doc} loading={lazy ? 'lazy' : 'eager'} tabIndex={-1}
+    <iframe title={`E-Approval ${page} — ${theme.name}`} srcDoc={doc} loading={lazy ? 'lazy' : 'eager'} tabIndex={-1}
       className="block border-0" style={{ width: PORTAL_W, height: PORTAL_H, pointerEvents: 'none' }} />
   )
 }

@@ -1,19 +1,20 @@
 import { useEffect, useMemo, useState } from 'react'
 import { IconArrowLeft, IconArrowRight, IconCheck, IconCode, IconComponents, IconCopy, IconDownload, IconLayoutDashboard, IconWand, IconX } from '@tabler/icons-react'
 import { DSBadge, DSButton, DSIconButton, DSTab, DSTabs } from '@ds'
-import { PortalFrame, PORTAL_H, PORTAL_W } from './PortalFrame'
+import { PAGES, PortalFrame, PORTAL_H, PORTAL_W } from './PortalFrame'
+import type { PageId } from './PortalFrame'
 import { ComponentSheet } from './ComponentSheet'
 import { exportCss, themes, themeTokens } from './themes'
 import type { Theme } from './themes'
 import { BrowserFrame, Orb, Scaled, downloadTheme, fontName } from './ui'
 import { buildPrompt } from './prompt'
 
-type Tab = 'app' | 'components' | 'tokens' | 'prompt'
+type Tab = PageId | 'components' | 'tokens' | 'prompt'
 type Copied = { id: string; kind: 'prompt' | 'css' } | null
 
 /** Full-screen live preview. The whole modal wears the theme being previewed. */
-export function Detail({ t, onClose, onPick, onPrompt, onCss, copied }: { t: Theme; onClose: () => void; onPick: (id: string) => void; onPrompt: () => void; onCss: () => void; copied: Copied }) {
-  const [tab, setTab] = useState<Tab>('app')
+export function Detail({ t, startTab = 'home', onClose, onPick, onPrompt, onCss, copied }: { t: Theme; startTab?: Tab; onClose: () => void; onPick: (id: string) => void; onPrompt: () => void; onCss: () => void; copied: Copied }) {
+  const [tab, setTab] = useState<Tab>(startTab)
   const css = useMemo(() => exportCss(t), [t])
   const prompt = useMemo(() => buildPrompt(t), [t])
   const did = (k: 'prompt' | 'css') => copied?.id === t.id && copied.kind === k
@@ -36,32 +37,34 @@ export function Detail({ t, onClose, onPick, onPrompt, onCss, copied }: { t: The
   return (
     <div className="fixed inset-0 z-50 flex backdrop-blur-md" style={{ background: 'rgb(0 0 0 / 0.55)' }} role="dialog" aria-modal="true" aria-label={t.name} onClick={onClose}>
       <div data-theme={t.id} className="theme-scope float-in m-4 flex flex-1 flex-col overflow-hidden rounded-24 shadow-xl transition-colors duration-500" onClick={(e) => e.stopPropagation()}>
-        <header className="flex shrink-0 flex-wrap items-center gap-3 border-b border-primary-subtle bg-primary px-5 py-3">
+        <header className="flex shrink-0 items-center gap-3 border-b border-primary-subtle bg-primary px-5 py-3">
           <div className="flex gap-1">
             <DSIconButton variant="outline" aria-label="Previous theme" onClick={() => step(-1)}><IconArrowLeft size={16} /></DSIconButton>
             <DSIconButton variant="outline" aria-label="Next theme" onClick={() => step(1)}><IconArrowRight size={16} /></DSIconButton>
           </div>
-          <div className="min-w-0">
+          <div className="min-w-0 shrink">
             <div className="theme-heading flex items-center gap-2 text-heading-h6 text-primary">{t.name}<DSBadge state="success">Free</DSBadge></div>
             <div className="text-body-mini-regular text-tertiary">themes/{t.file} · {t.mode === 'dark' ? 'Dark' : 'Light'} · {fontName(t)} · {t.shape} corners</div>
           </div>
           <DSTabs className="mx-auto">
-            <DSTab size={32} selected={tab === 'app'} onClick={() => setTab('app')} prefixIcon={<IconLayoutDashboard size={16} />}>App screen</DSTab>
+            {PAGES.map((p) => (
+              <DSTab key={p.id} size={32} selected={tab === p.id} onClick={() => setTab(p.id)} prefixIcon={<IconLayoutDashboard size={16} />}>{p.path}</DSTab>
+            ))}
             <DSTab size={32} selected={tab === 'components'} onClick={() => setTab('components')} prefixIcon={<IconComponents size={16} />}>Components</DSTab>
             <DSTab size={32} selected={tab === 'tokens'} onClick={() => setTab('tokens')} prefixIcon={<IconCode size={16} />}>Theme CSS</DSTab>
             <DSTab size={32} selected={tab === 'prompt'} onClick={() => setTab('prompt')} prefixIcon={<IconWand size={16} />}>AI prompt</DSTab>
           </DSTabs>
-          <DSButton hierarchy="outline" prefixIcon={<IconDownload size={16} />} onClick={() => downloadTheme(t)}>Download</DSButton>
+          <DSIconButton variant="outline" aria-label={`Download ${t.file}`} title={`Download ${t.file}`} onClick={() => downloadTheme(t)}><IconDownload size={16} /></DSIconButton>
           <DSButton accent="blue" prefixIcon={did('prompt') ? <IconCheck size={16} /> : <IconWand size={16} />} onClick={onPrompt}>{did('prompt') ? 'Prompt copied' : 'Copy AI prompt'}</DSButton>
           <DSIconButton aria-label="Close" onClick={onClose}><IconX size={16} /></DSIconButton>
         </header>
 
         <div className="min-h-0 flex-1 overflow-auto bg-secondary p-8">
-          {tab === 'app' && (
-            <BrowserFrame url={`e-approval.techlead.co/home · ${t.id}`} className="mx-auto max-w-[1360px] shadow-xl">
-              <Scaled width={PORTAL_W} height={PORTAL_H}><PortalFrame theme={t} /></Scaled>
+          {PAGES.map((p) => tab === p.id && (
+            <BrowserFrame key={p.id} url={`e-approval.techlead.co${p.path} · ${t.name}`} className="mx-auto max-w-[1360px] shadow-xl">
+              <Scaled width={PORTAL_W} height={PORTAL_H}><PortalFrame theme={t} page={p.id} /></Scaled>
             </BrowserFrame>
-          )}
+          ))}
           {tab === 'components' && <div className="mx-auto max-w-[1300px]"><ComponentSheet /></div>}
           {tab === 'tokens' && (
             <div className="mx-auto grid max-w-[1300px] gap-6 lg:grid-cols-[1fr_360px]">
