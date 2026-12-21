@@ -386,6 +386,20 @@
   --fill-data-visualize-accent-green: var(--bg-data-visualize-accent-green);
 }
 
+/* `bg-*-subtle-A80` as plain CSS, for Tailwind <4.2. Those versions lowercase
+ * theme keys at registration but match candidates (class names) case-sensitively,
+ * so the `--background-color-*-subtle-A80` keys above never generate a utility
+ * for the uppercase class the components emit — DSToast and DSAlert rendered
+ * with no background (silent on every 4.1.x). Plain CSS passes the compiler
+ * untouched on any 4.x; on 4.2+ it duplicates the generated utility exactly.
+ * A theme must ship these four rules too — ds-check-theme checks for them. */
+@layer utilities {
+  .bg-info-subtle-A80 { background-color: var(--bg-info-subtle-A80); }
+  .bg-success-subtle-A80 { background-color: var(--bg-success-subtle-A80); }
+  .bg-warning-subtle-A80 { background-color: var(--bg-warning-subtle-A80); }
+  .bg-danger-subtle-A80 { background-color: var(--bg-danger-subtle-A80); }
+}
+
 /* Text styles (30) → one class each, e.g. `Body/Small-medium` is
  * `text-body-small-medium`. Each class sets size, line height, letter spacing,
  * weight and (for the italic styles) font style. Family: Inter. */

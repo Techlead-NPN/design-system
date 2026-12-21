@@ -8,9 +8,10 @@
 // In an app that installs the package, the same check is:
 //   npx ds-check-theme src/my-theme.css
 //
-// A theme passes when it has every CSS variable (`--name:`) and every
-// `@utility` of the Classic theme. Extra names are allowed. Exit code 1 if
-// any theme is missing a name.
+// A theme passes when it has every CSS variable (`--name:`), every
+// `@utility`, and every plain class rule (e.g. the `bg-*-subtle-A80`
+// Tailwind <4.2 fallbacks) of the Classic theme. Extra names are allowed.
+// Exit code 1 if any theme is missing a name.
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { basename, join, resolve } from 'node:path'
 
@@ -28,7 +29,10 @@ function namesIn(file) {
   const css = readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
   const vars = new Set([...css.matchAll(/(?:^|[\s;{])(--[a-zA-Z0-9_-]+)\s*:/g)].map((m) => m[1]))
   const utilities = new Set([...css.matchAll(/@utility\s+([a-zA-Z0-9_-]+)/g)].map((m) => m[1]))
-  return { vars, utilities }
+  // Plain class rules (`.name {`), e.g. the bg-*-subtle-A80 fallbacks; @utility
+  // names have no leading dot, so they are not caught here.
+  const classes = new Set([...css.matchAll(/\.([a-zA-Z0-9_-]+)\s*\{/g)].map((m) => m[1]))
+  return { vars, utilities, classes }
 }
 
 let files = process.argv.slice(2).map((f) => resolve(f))
@@ -54,15 +58,18 @@ for (const file of files) {
   const theme = namesIn(file)
   const missingVars = [...ref.vars].filter((n) => !theme.vars.has(n))
   const missingUtilities = [...ref.utilities].filter((n) => !theme.utilities.has(n))
+  const missingClasses = [...ref.classes].filter((n) => !theme.classes.has(n))
   const extra = [...theme.vars].filter((n) => !ref.vars.has(n)).length
   const name = basename(file)
-  if (missingVars.length + missingUtilities.length === 0) {
-    console.log(`✓ ${name}: has all ${ref.vars.size} variables and ${ref.utilities.size} utilities of classic.css${extra ? ` (+${extra} of its own)` : ''}`)
+  const missingCount = missingVars.length + missingUtilities.length + missingClasses.length
+  if (missingCount === 0) {
+    console.log(`✓ ${name}: has all ${ref.vars.size} variables, ${ref.utilities.size} utilities and ${ref.classes.size} class rules of classic.css${extra ? ` (+${extra} of its own)` : ''}`)
     continue
   }
   failed = true
-  console.error(`✗ ${name}: missing ${missingVars.length + missingUtilities.length} of classic.css's names`)
+  console.error(`✗ ${name}: missing ${missingCount} of classic.css's names`)
   for (const n of missingVars) console.error(`    ${n}`)
   for (const n of missingUtilities) console.error(`    @utility ${n}`)
+  for (const n of missingClasses) console.error(`    .${n} { … }`)
 }
 process.exit(failed ? 1 : 0)
