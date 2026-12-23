@@ -8,7 +8,7 @@ export interface IconButtonProps extends Omit<ComponentProps<'button'>, 'childre
   variant?: IconButtonStyle
   /** Tints Outline and Ghost the same way as Button's accent. Primary has one look and ignores it. */
   accent?: IconButtonAccent
-  /** sm = 24px with a 14px icon, md = 32px with a 20px icon. */
+  /** sm = 24px with a 14px icon, md = 32px with a 20px icon (32 / 40px in Duo). */
   size?: IconButtonSize
   /** Required: an icon-only button has no visible label. */
   'aria-label': string
@@ -17,10 +17,10 @@ export interface IconButtonProps extends Omit<ComponentProps<'button'>, 'childre
 }
 
 // Spec: projects/e-approval/components/button.md
+// Focus comes from the theme: see Button.tsx. Outline Default and Ghost take `focus-ring-bordered`.
 const base =
   'inline-flex shrink-0 items-center justify-center rounded-button ' +
-  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-indigo ' +
-  'disabled:cursor-not-allowed disabled:text-disabled'
+    'disabled:cursor-not-allowed disabled:text-disabled'
 
 const sizes: Record<IconButtonSize, string> = { sm: 'size-button-sm', md: 'size-button-md' }
 
@@ -56,8 +56,10 @@ export function IconButton({
   ...rest
 }: IconButtonProps) {
   const look = variant === 'primary' ? primary : styles[variant][accent]
+  const focus =
+    variant === 'ghost' || (variant === 'outline' && accent === 'default') ? 'focus-visible:focus-ring-bordered' : 'focus-visible:focus-ring'
   return (
-    <button type={type} className={`${base} ${sizes[size]} ${look} ${disabled[variant]} ${className}`} {...rest}>
+    <button type={type} className={`${base} ${sizes[size]} ${look} ${focus} ${disabled[variant]} ${className}`} {...rest}>
       {children}
     </button>
   )

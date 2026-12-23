@@ -83,12 +83,13 @@ Display and `h1`–`h2` keep Classic's sizes at weight 600; the draft doesn't us
 
 ## Shapes and sizes
 
-Since package 0.11.0 the components read their shapes from component tokens ([`COMPONENT_TOKENS.md`](COMPONENT_TOKENS.md)), so Duo now has pill buttons (36px / 28px), 44px fields with 12px corners, pill search fields, pill chips, 16px cards with the soft `shadow-xs` shadow, 12px menus and 48px table rows. Tabs have `variant="pill"` and `variant="segmented"` for Duo's two tab styles.
+Since package 0.11.0 the components read their shapes from component tokens ([`COMPONENT_TOKENS.md`](COMPONENT_TOKENS.md)), so Duo now has pill buttons (40px / 32px), 40px fields with 12px corners, pill search fields, pill chips, 16px cards with the soft `shadow-xs` shadow, 12px menus and 48px table rows. Tabs have `variant="pill"` and `variant="segmented"` for Duo's two tab styles.
 
 **Shell:** `<DSWorkspaceShell layout="rail">` (since 0.12.0) gives the icon rail that expands to labels, page content straight on the page, and the large page title. See [`../workspace/shell.md`](../workspace/shell.md).
 
 ## Changelog
 
+- **2026-12-23 (0.20.0):** matched to the Duo Components Figma file. Buttons 40px / 32px (were 36 / 28), fields 40px (were 44). New focus look: a 3px soft halo (`--border-focus-halo`, `indigo-300` at 50%) right against the control, with a 1px `--border-focus` edge on fields and on Outline Default and Ghost buttons, instead of the 2px outline with a gap; Danger buttons use the same indigo halo. Applies to Button, IconButton, TextInput, TextArea and Dropdown; other components keep the outline for now. Fixes in all themes: the error state now shows its red border on TextInput, TextArea and Dropdown, and a disabled Dropdown is grey like a disabled TextInput.
 - **2026-11-26 (0.11.0):** component tokens added; Duo's shapes and sizes now come from the theme. Fields 44px, soft card shadow, table rows 48px, field corners 12px and pill search fields decided with the design owner.
 
 - **2026-11-27:** no longer a preview: the task test it waited for was replaced by the decision to open the rail expanded and remember the choice ([`../workspace/shell.md`](../workspace/shell.md)).

@@ -95,7 +95,8 @@ Responsive layout grids, defined in the Foundations file (not present as local s
 |---|---|---|
 | Added `border-radii/rounded-2` (2px) | New primitive | The small square avatars (12–16px) use a 2px corner radius and the scale started at 4px, leaving a raw value |
 | Added `border-width/sm` (2px) | New primitive | The focus ring on buttons is 2px wide and the scale only had 1px, leaving a raw value in every Focus variant |
-| `opacity/opacity-100`, `border-radii/rounded-infinite` | Foundation file fixes | Corrected a 0–1 scale violation (was `100`, now `1`) and a stray character in the radius token name |
+| `opacity/opacity-100`, `border-radii/rounded-infinite` | Foundation file fixes | Corrected a 0–1 scale violation (was `100`, now `1`) and a stray character in the radius token name. *The opacity part is superseded by the next row; don't move it back to 0–1.* |
+| `opacity/opacity-0`, `-25`, `-50`, `-80`, `-100` | 0–1 → 0, 25, 50, 80, 100 (2026-12-23) | Figma reads an opacity variable as a percentage, so `0.5` showed as 0.5%. The values are now percentages in the Foundations Figma file. No code change: `foundations.css` has no opacity tokens |
 
 ---
 

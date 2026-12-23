@@ -8,7 +8,7 @@ export interface ButtonProps extends ComponentProps<'button'> {
   /** Primary = the one main action; Outline = secondary; Ghost = lowest emphasis. */
   hierarchy?: ButtonHierarchy
   accent?: ButtonAccent
-  /** sm = 24px high, md = 32px high. */
+  /** sm = 24px high, md = 32px high in Classic; 32 / 40px in Duo (`--button-height-*`). */
   size?: ButtonSize
   /** 14px icon before the label. */
   prefixIcon?: ReactNode
@@ -19,10 +19,17 @@ export interface ButtonProps extends ComponentProps<'button'> {
 }
 
 // Spec: projects/e-approval/components/button.md
+// Focus comes from the theme (`focus-ring`): Classic a 2px outline with a gap, Duo a soft halo.
+// Outline Default and Ghost take `focus-ring-bordered`, which adds Duo's 1px focus edge.
 const base =
   'inline-flex shrink-0 items-center justify-center gap-1 whitespace-nowrap rounded-button text-body-small-medium ' +
-  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-indigo ' +
-  'disabled:cursor-not-allowed disabled:text-disabled'
+    'disabled:cursor-not-allowed disabled:text-disabled'
+
+const focus: Record<ButtonHierarchy, Record<ButtonAccent, string>> = {
+  primary: { default: 'focus-visible:focus-ring', danger: 'focus-visible:focus-ring', blue: 'focus-visible:focus-ring' },
+  outline: { default: 'focus-visible:focus-ring-bordered', danger: 'focus-visible:focus-ring', blue: 'focus-visible:focus-ring' },
+  ghost: { default: 'focus-visible:focus-ring-bordered', danger: 'focus-visible:focus-ring-bordered', blue: 'focus-visible:focus-ring-bordered' },
+}
 
 const sizes: Record<ButtonSize, string> = { sm: 'h-button-sm px-button-padding-sm', md: 'h-button-md px-button-padding-md' }
 
@@ -75,7 +82,7 @@ export function Button({
   return (
     <button
       type={type}
-      className={`${base} ${sizes[size]} ${styles[hierarchy][accent]} ${disabled[hierarchy]} ${className}`}
+      className={`${base} ${sizes[size]} ${styles[hierarchy][accent]} ${focus[hierarchy][accent]} ${disabled[hierarchy]} ${className}`}
       {...rest}
     >
       {prefixIcon}
