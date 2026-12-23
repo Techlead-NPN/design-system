@@ -11,7 +11,7 @@
  * Import after foundations.css — see ../foundations/BUILD_GUIDE.md.
  */
 
-/* Semantic color tokens (87), each aliasing a Foundations primitive. */
+/* Semantic color tokens (89), each aliasing a Foundations primitive. */
 :root {
   --text-primary: var(--neutral-900);
   --text-secondary: var(--neutral-600);
@@ -101,6 +101,8 @@
   --border-urgent: var(--orange-200);
   --border-idle: var(--teal-200);
   --border-disabled: var(--neutral-100);
+  --border-focus: var(--indigo-500);
+  --border-focus-halo: color-mix(in srgb, var(--indigo-300) 50%, transparent);
 
   --overlay-default: var(--base-black-A25);
 
@@ -113,11 +115,11 @@
   --badge-line-height: 1rem; /* 16px */
   --table-row-height: 3rem; /* 48px */
   --button-radius: var(--radius-infinite);
-  --button-height-md: 2.25rem; /* 36px */
-  --button-height-sm: 1.75rem; /* 28px */
+  --button-height-md: 2.5rem; /* 40px */
+  --button-height-sm: 2rem; /* 32px */
   --field-radius: var(--radius-12);
   --search-radius: var(--radius-infinite);
-  --field-height: 2.75rem; /* 44px */
+  --field-height: 2.5rem; /* 40px */
   --chip-radius: var(--radius-infinite);
   --card-radius: var(--radius-16);
   --card-border: transparent;
@@ -225,6 +227,8 @@
   --border-color-urgent: var(--border-urgent);
   --border-color-idle: var(--border-idle);
   --border-color-disabled: var(--border-disabled);
+  --border-color-focus: var(--border-focus);
+  --border-color-focus-halo: var(--border-focus-halo);
 
   /* same tokens for `divide-<name>` */
   --divide-color-primary: var(--border-primary);
@@ -273,6 +277,8 @@
   --outline-color-urgent: var(--border-urgent);
   --outline-color-idle: var(--border-idle);
   --outline-color-disabled: var(--border-disabled);
+  --outline-color-focus: var(--border-focus);
+  --outline-color-focus-halo: var(--border-focus-halo);
 
   /* same tokens for `ring-<name>` (focus rings) */
   --ring-color-primary: var(--border-primary);
@@ -297,6 +303,8 @@
   --ring-color-urgent: var(--border-urgent);
   --ring-color-idle: var(--border-idle);
   --ring-color-disabled: var(--border-disabled);
+  --ring-color-focus: var(--border-focus);
+  --ring-color-focus-halo: var(--border-focus-halo);
 
   /* Component tokens → `rounded-badge`, `h-badge`, `px-badge-padding`, `h-table-row`, `rounded-button`, `h-button-md`,
    * `h-button-sm`, `rounded-field`, `rounded-search`, `h-field`, `rounded-chip`, `rounded-card`,
@@ -345,6 +353,17 @@
  * large headings use tighter letter spacing. */
 @theme {
   --font-sans: "Inter", "IBM Plex Sans Thai", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Focus (package 0.20.0). Components put these on their focus state, e.g.
+ * `focus-visible:focus-ring`. Duo: a 3px soft halo right against the control,
+ * no gap. `focus-ring-bordered` also turns the control's 1px edge
+ * --border-focus (fields, Outline and Ghost buttons). */
+@utility focus-ring {
+  @apply outline-hidden ring-3 ring-focus-halo;
+}
+@utility focus-ring-bordered {
+  @apply outline-hidden ring-3 ring-focus-halo inset-ring inset-ring-focus;
 }
 
 @utility text-display-desktop {

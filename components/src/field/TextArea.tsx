@@ -1,6 +1,6 @@
 import { useId, useState } from 'react'
 import type { ComponentProps, ReactNode } from 'react'
-import { fieldBox, fieldBoxError, fieldHint, fieldHintError, fieldLabel, fieldText } from './TextInput'
+import { fieldBox, fieldHint, fieldHintError, fieldLabel, fieldText } from './TextInput'
 
 export interface TextAreaProps extends ComponentProps<'textarea'> {
   /** Label shown above the field. */
@@ -23,7 +23,7 @@ export function TextArea({ label, hint, error = false, counter = false, id, clas
   return (
     <div className={`flex flex-col gap-1 ${className}`}>
       {label != null && <label htmlFor={areaId} className={fieldLabel}>{label}</label>}
-      <div className={`flex ${fieldBox} ${error ? fieldBoxError : ''}`}>
+      <div className={`flex ${fieldBox(error)}`}>
         <textarea
           id={areaId}
           aria-invalid={error || undefined}

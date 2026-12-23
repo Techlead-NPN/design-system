@@ -14,7 +14,7 @@
  * `text + icon/primary` is `text-primary`; `border/primary` is `border-primary`.
  */
 
-/* Semantic color tokens (87), each aliasing a Foundations primitive.
+/* Semantic color tokens (89), each aliasing a Foundations primitive.
  * 2026-11-26: status text moved to the 700 steps and indigo text to 600 so text passes
  * 4.5:1 on its tinted badge background and on white (it was 1.9–4.0:1). */
 :root {
@@ -106,6 +106,8 @@
   --border-urgent: var(--orange-500);
   --border-idle: var(--teal-500);
   --border-disabled: var(--neutral-100);
+  --border-focus: var(--indigo-500);
+  --border-focus-halo: color-mix(in srgb, var(--indigo-300) 50%, transparent);
 
   --overlay-default: var(--base-black-A25);
 
@@ -230,6 +232,8 @@
   --border-color-urgent: var(--border-urgent);
   --border-color-idle: var(--border-idle);
   --border-color-disabled: var(--border-disabled);
+  --border-color-focus: var(--border-focus);
+  --border-color-focus-halo: var(--border-focus-halo);
 
   /* same tokens for `divide-<name>` */
   --divide-color-primary: var(--border-primary);
@@ -278,6 +282,8 @@
   --outline-color-urgent: var(--border-urgent);
   --outline-color-idle: var(--border-idle);
   --outline-color-disabled: var(--border-disabled);
+  --outline-color-focus: var(--border-focus);
+  --outline-color-focus-halo: var(--border-focus-halo);
 
   /* same tokens for `ring-<name>` (focus rings) */
   --ring-color-primary: var(--border-primary);
@@ -302,6 +308,8 @@
   --ring-color-urgent: var(--border-urgent);
   --ring-color-idle: var(--border-idle);
   --ring-color-disabled: var(--border-disabled);
+  --ring-color-focus: var(--border-focus);
+  --ring-color-focus-halo: var(--border-focus-halo);
 
   /* Component tokens → `rounded-badge`, `h-badge`, `px-badge-padding`, `h-table-row`, `rounded-button`, `h-button-md`,
    * `h-button-sm`, `rounded-field`, `rounded-search`, `h-field`, `rounded-chip`, `rounded-card`,
@@ -348,6 +356,16 @@
  * weight and (for the italic styles) font style. Family: Inter. */
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Focus (package 0.20.0). Components put these on their focus state, e.g.
+ * `focus-visible:focus-ring`. Classic keeps its 2px outline with a 2px gap;
+ * `focus-ring-bordered` is the same here (Duo adds a 1px --border-focus edge). */
+@utility focus-ring {
+  @apply outline-2 outline-offset-2 outline-focus;
+}
+@utility focus-ring-bordered {
+  @apply outline-2 outline-offset-2 outline-focus;
 }
 
 @utility text-display-desktop {

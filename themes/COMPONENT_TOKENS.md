@@ -11,12 +11,12 @@ Sources: every `.tsx` file in [`../components/src/`](../components/src/) (2026-1
 | Token | Utility | Used by | Classic (unchanged) | Duo | Duo source |
 |---|---|---|---|---|---|
 | `--button-radius` | `rounded-button` | Button, IconButton | 6px | full (pill) | B/Button |
-| `--button-height-md` | `h-button-md` | Button, IconButton `md` | 32px | 36px | B/Button size 36 (default) |
-| `--button-height-sm` | `h-button-sm` | Button, IconButton `sm` | 24px | 28px | B/Button size 28 |
+| `--button-height-md` | `h-button-md` | Button, IconButton `md` | 32px | 40px (36px until 0.20.0) | Duo Components B/Button size 40 (default) |
+| `--button-height-sm` | `h-button-sm` | Button, IconButton `sm` | 24px | 32px (28px until 0.20.0) | Duo Components B/Button size 32 |
 | `--button-padding-md` / `--button-padding-sm` | `px-button-padding-md` / `-sm` | Button sides | 8px / 8px | 16px / 12px | B/Button (pills need room) |
 | `--field-radius` | `rounded-field` | TextInput, TextArea, Dropdown trigger | 6px | 12px (a rounded rectangle, not a pill) | B/FormField, B/Select |
 | `--search-radius` | `rounded-search` | TextInput with `type="search"` | 6px | full (pill) | B/Search. Search is a pill, form fields are rounded rectangles, as on Airbnb, Google and YouTube |
-| `--field-height` | `h-field` | TextInput, Dropdown trigger | 32px | 44px (draft 46px) | B/FormField |
+| `--field-height` | `h-field` | TextInput, Dropdown trigger | 32px | 40px (44px until 0.20.0) | Duo Components B/FormField, same height as the md button |
 | `--field-padding` | `px-field-padding` | TextInput, Dropdown trigger sides | 8px | 12px | B/FormField |
 | `--badge-border-width`, `--badge-height`, `--badge-padding`, `--badge-font-size`, `--badge-line-height` | `border-(length:--badge-border-width)`, `h-badge`, `px-badge-padding`, `text-(length:--badge-font-size)`, `leading-(--badge-line-height)` | Badge | 1px border, 20px high, 8px sides, 14/20px text | no border, 24px high, 10px sides, 12/16px text | Org Chart Studio's badges (borderless soft pills). Duo keeps its darker status text: OCS's bright text on soft tints is about 2.5:1 |
 | `--chip-radius` | `rounded-chip` | Chip (default shape) | 6px | full | B/StatusChip, B/Tag |
@@ -26,6 +26,17 @@ Sources: every `.tsx` file in [`../components/src/`](../components/src/) (2026-1
 | `--popover-radius` | `rounded-popover` | Menu panel, Dropdown list, Calendar card | 8px | 12px | B/Select (12px family) |
 | `--checkbox-radius` | `rounded-checkbox` | Checkbox | 4px | 6px | B/Checkbox |
 | `--table-row-height` (exists) | `h-table-row` | Table rows | 36px | 48px (draft row 61px) | B/PRTable/Row |
+
+### Focus tokens (0.20.0)
+
+| Token | Utility | Classic / PayGenix | Duo |
+|---|---|---|---|
+| `--border-focus` | `border-focus`, `inset-ring-focus`, `outline-focus`, `ring-focus` | `indigo-500` | `indigo-500` |
+| `--border-focus-halo` | `ring-focus-halo` (also `border-`, `outline-`) | `indigo-300` at 50% (not used) | `indigo-300` at 50% |
+
+Components don't write a focus style themselves: they use the theme's `focus-ring` utility (`focus-visible:focus-ring`, `focus-within:focus-ring`). Classic and PayGenix keep the 2px `outline-focus` outline with a 2px gap. Duo draws a 3px `ring-focus-halo` halo right against the control, no gap. `focus-ring-bordered` adds Duo's 1px `--border-focus` edge, for controls whose edge changes on focus (Outline Default and Ghost buttons); in Classic it is the same as `focus-ring`. Fields turn their own edge `inset-ring-focus`, or keep it red in the error state.
+
+Using it today: Button, IconButton, TextInput, TextArea, Dropdown. Still on their own outline (to move in a follow-up): Chip, Checkbox, RadioCard, Toggle, Tabs, Breadcrumb, Calendar, FloatingActionButton, `workspace/*`, `blocks/*`.
 
 Each token goes into both theme files, so `npm run check-themes` keeps them in step. PayGenix gets Classic's values.
 
@@ -52,7 +63,7 @@ These match in Classic and Duo, or are too small to matter, so they keep their w
 
 Made with the design owner on 2026-11-26:
 
-1. **Field height: 44px** (`spacing-11`), the closest step to the draft's 46px.
+1. **Field height: 44px** (`spacing-11`), the closest step to the draft's 46px. *Changed in 0.20.0 to 40px with 40 / 32px buttons, to match the Duo Components Figma file.*
 2. **Card edge: soft shadow.** Duo cards use the style guide's very soft shadow instead of a border. This adds one Foundations primitive, `shadow-xs` (0 2px 8px, 3% black). Classic's `--card-shadow` is `none`, so nothing changes there.
 3. **Table rows: 48px** (`spacing-12`), more rows per screen than the draft's 61px.
 4. **Field corners: 12px rounded rectangles.** Search fields are the exception: they're pills (`--search-radius`), so search stands out in headers and toolbars while form fields stack and align cleanly.

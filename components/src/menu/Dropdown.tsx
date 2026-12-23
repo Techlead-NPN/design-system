@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import type { KeyboardEvent, ReactNode } from 'react'
-import { fieldBox, fieldBoxError, fieldHint, fieldHintError, fieldLabel } from '../field/TextInput'
+import { fieldEdge, fieldEdgeError, fieldShell, fieldHint, fieldHintError, fieldLabel } from '../field/TextInput'
 import { Checkbox } from '../selection/Checkbox'
 import { Menu, MenuItem } from './Menu'
 import { ChevronDownIcon, ChevronUpIcon, CircleXIcon, XIcon } from './icons'
@@ -95,10 +95,11 @@ export function Dropdown(props: DropdownProps) {
         onClick={() => !disabled && setOpen((o) => !o)}
         onKeyDown={onKeyDown}
         className={
-          `flex items-center gap-1 ${size === 'sm' ? 'h-8 px-2' : 'h-field px-field-padding'} ${fieldBox} ${error ? fieldBoxError : ''} ` +
-          'focus-visible:inset-ring-accent-indigo focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-indigo ' +
-          (open ? 'inset-ring-accent-indigo outline-2 outline-offset-2 outline-accent-indigo ' : '') +
-          (disabled ? 'cursor-not-allowed bg-disabled' : 'cursor-pointer')
+          `flex items-center gap-1 ${size === 'sm' ? 'h-8 px-2' : 'h-field px-field-padding'} ${fieldShell} ` +
+          // One edge colour and one fill per state, so error stays red and disabled stays grey.
+          (error ? `${fieldEdgeError} ` : open ? 'inset-ring-focus ' : `${fieldEdge} focus-visible:inset-ring-focus `) +
+          (open ? 'focus-ring ' : 'focus-visible:focus-ring ') +
+          (disabled ? 'cursor-not-allowed bg-disabled' : 'cursor-pointer bg-primary')
         }
       >
         {prefix != null && <span className={`shrink-0 ${disabled ? 'text-disabled' : 'text-primary'}`}>{prefix}</span>}
