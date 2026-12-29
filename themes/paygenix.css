@@ -141,6 +141,7 @@
   --card-shadow: 0 0 #0000; /* none */
   --popover-radius: var(--radius-8);
   --checkbox-radius: var(--radius-4);
+  --checkbox-size-sm: 0.875rem; /* 14px */
   --button-padding-md: 0.5rem; /* 8px */
   --button-padding-sm: 0.5rem; /* 8px */
   --field-padding: 0.5rem; /* 8px */
@@ -349,7 +350,7 @@
 
   /* Component tokens → `rounded-badge`, `h-badge`, `px-badge-padding`, `h-table-row`, `rounded-button`, `h-button-md`,
    * `h-button-sm`, `rounded-field`, `rounded-search`, `h-field`, `rounded-chip`, `rounded-card`,
-   * `border-card`, `shadow-card`, `rounded-popover`, `rounded-checkbox`, `px-button-padding-md`,
+   * `border-card`, `shadow-card`, `rounded-popover`, `rounded-checkbox`, `size-checkbox-sm`, `px-button-padding-md`,
    * `px-button-padding-sm`, `px-field-padding`.
    * See themes/COMPONENT_TOKENS.md. */
   --radius-badge: var(--badge-radius);
@@ -363,6 +364,7 @@
   --radius-card: var(--card-radius);
   --radius-popover: var(--popover-radius);
   --radius-checkbox: var(--checkbox-radius);
+  --spacing-checkbox-sm: var(--checkbox-size-sm);
   --spacing-button-md: var(--button-height-md);
   --spacing-button-sm: var(--button-height-sm);
   --spacing-field: var(--field-height);
@@ -422,6 +424,11 @@
   @apply outline-2 outline-offset-2 outline-focus;
 }
 @utility focus-ring-bordered {
+  @apply outline-2 outline-offset-2 outline-focus;
+}
+/* For controls drawn with a CSS `border`. Same as `focus-ring` here (Duo also
+ * turns the border --border-focus). */
+@utility focus-ring-border {
   @apply outline-2 outline-offset-2 outline-focus;
 }
 

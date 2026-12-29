@@ -17,7 +17,8 @@ const circle =
   'group-has-disabled/radio:border-disabled group-has-disabled/radio:group-has-checked/radio:border-transparent ' +
   'group-has-disabled/radio:group-has-checked/radio:bg-tertiary'
 const tone = {
-  default: 'border-primary group-has-checked/radio:bg-accent-indigo',
+  // Unselected: Duo also turns the ring --border-focus on focus (see Checkbox).
+  default: 'border-primary group-has-checked/radio:bg-accent-indigo group-has-[input:focus-visible:not(:checked)]/radio:focus-ring-border',
   error: 'border-danger group-has-checked/radio:bg-danger',
 }
 

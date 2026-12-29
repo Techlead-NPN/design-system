@@ -25,6 +25,7 @@ Sources: every `.tsx` file in [`../components/src/`](../components/src/) (2026-1
 | `--card-shadow` | `shadow-card` | Shell content card | none | `shadow-xs` (new: 0 2px 8px, 3% black) | B/Elevation/Soft |
 | `--popover-radius` | `rounded-popover` | Menu panel, Dropdown list, Calendar card | 8px | 12px | B/Select (12px family) |
 | `--checkbox-radius` | `rounded-checkbox` | Checkbox | 4px | 6px | B/Checkbox |
+| `--checkbox-size-sm` (0.21.0) | `size-checkbox-sm` | Checkbox `size={14}` (table rows) | 14px | 16px: one checkbox size in Duo (at 14px, 6px corners read almost like a radio) | Duo Components B/Checkbox |
 | `--table-row-height` (exists) | `h-table-row` | Table rows | 36px | 48px (draft row 61px) | B/PRTable/Row |
 
 ### Focus tokens (0.20.0)
@@ -36,7 +37,7 @@ Sources: every `.tsx` file in [`../components/src/`](../components/src/) (2026-1
 
 Components don't write a focus style themselves: they use the theme's `focus-ring` utility (`focus-visible:focus-ring`, `focus-within:focus-ring`). Classic and PayGenix keep the 2px `outline-focus` outline with a 2px gap. Duo draws a 3px `ring-focus-halo` halo right against the control, no gap. `focus-ring-bordered` adds Duo's 1px `--border-focus` edge, for controls whose edge changes on focus (Outline Default and Ghost buttons); in Classic it is the same as `focus-ring`. Fields turn their own edge `inset-ring-focus`, or keep it red in the error state.
 
-Using it today (0.20.1): every component. `focus-ring-bordered`: Outline Default and Ghost buttons and icon buttons, outlined (Secondary) chips. Plain `focus-ring`: everything else, including controls drawn with a CSS `border` (Checkbox, Radio, RadioCard, ToggleCard, launcher tiles, list filter chips): the bordered edge is an inset ring, so on those it would draw a second line inside the border. To give them the edge, their border would first have to become an inset ring like the fields'.
+Using it today (0.21.0): every component. `focus-ring-bordered`: Outline Default and Ghost buttons and icon buttons, outlined (Secondary) chips. `focus-ring-border` (new in 0.21.0): controls drawn with a CSS `border`. Duo turns that border `--border-focus` as well as the halo (an inset ring would draw a second line inside it), so every bordered control shows the 3:1 edge; Classic and PayGenix: the same outline as `focus-ring`. Used by unselected, non-error Checkbox and Radio (selected or indeterminate ones are filled, so halo only; error ones keep their red border), RadioCard and ToggleCard. Plain `focus-ring`: everything else. Launcher tiles and List filter chips also have a CSS border but are not yet decided, so they stay halo-only for now.
 
 Each token goes into both theme files, so `npm run check-themes` keeps them in step. PayGenix gets Classic's values.
 

@@ -26,7 +26,7 @@ export const Checkboxes: Story = {
       <Checkbox disabled>Label</Checkbox>
       <Checkbox disabled defaultChecked>Label</Checkbox>
       <Checkbox labelSide="left" defaultChecked>Label</Checkbox>
-      <Checkbox size={14} defaultChecked aria-label="14px, for table rows" />
+      <Checkbox size={14} defaultChecked aria-label="Small, for table rows (14px Classic, 16px Duo)" />
     </div>
   ),
 }

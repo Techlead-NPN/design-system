@@ -17,7 +17,7 @@ export function RadioCard({ icon, label, description, tag, className = '', ...re
     <label
       className={
         'group/radio flex flex-col gap-2 rounded-card border border-primary-subtle bg-primary p-2 ' +
-        'has-focus-visible:focus-ring ' +
+        'has-focus-visible:focus-ring-border ' +
         'has-disabled:cursor-not-allowed has-disabled:border-disabled has-disabled:bg-disabled ' +
         className
       }

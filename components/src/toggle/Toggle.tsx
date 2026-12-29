@@ -38,7 +38,7 @@ export function ToggleCard({ icon, label, description, className = '', ...rest }
     <label
       className={
         'group/toggle flex flex-col gap-2 rounded-card border border-primary-subtle bg-primary p-2 ' +
-        'has-focus-visible:focus-ring ' +
+        'has-focus-visible:focus-ring-border ' +
         'has-disabled:cursor-not-allowed has-disabled:border-disabled has-disabled:bg-disabled ' +
         className
       }
