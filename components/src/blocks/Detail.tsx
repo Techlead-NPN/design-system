@@ -105,7 +105,7 @@ export function DetailSection({ title, defaultOpen = true, className = '', child
         type="button"
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
-        className="flex w-full items-center gap-2 rounded-card px-4 py-3 text-left text-body-medium-semibold text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-indigo"
+        className="flex w-full items-center gap-2 rounded-card px-4 py-3 text-left text-body-medium-semibold text-primary focus-visible:focus-ring"
       >
         <span className="flex-1">{title}</span>
         <span className="text-tertiary">{open ? <UpIcon /> : <DownIcon />}</span>

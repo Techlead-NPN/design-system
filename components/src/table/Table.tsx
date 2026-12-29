@@ -59,7 +59,7 @@ export function TableCell({ readOnly = false, className = '', ...rest }: TableCe
   return <td className={`h-table-row border-b border-primary-subtle py-0 pl-2 pr-1 text-body-small-regular ${readOnly ? 'text-secondary' : 'text-primary'} ${cellFill} ${className}`} {...rest} />
 }
 
-/** The narrow leading cell that holds the row-selection checkbox (use `<Checkbox size={14} />`). */
+/** The narrow leading cell that holds the row-selection checkbox (use `<Checkbox size={14} />`: 14px in Classic and PayGenix, 16px in Duo). */
 export function TableSelectCell({ header = false, className = '', children, ...rest }: ComponentProps<'td'> & { header?: boolean }) {
   const Tag = header ? 'th' : 'td'
   return (

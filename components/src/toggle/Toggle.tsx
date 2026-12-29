@@ -9,7 +9,7 @@ export interface ToggleProps extends Omit<ComponentProps<'input'>, 'type' | 'chi
 const track =
   'flex h-5 w-8 shrink-0 items-center rounded-infinite bg-tertiary p-0.5 ' +
   'group-has-checked/toggle:bg-accent-indigo ' +
-  'group-has-focus-visible/toggle:outline-2 group-has-focus-visible/toggle:outline-offset-2 group-has-focus-visible/toggle:outline-accent-indigo'
+  'group-has-focus-visible/toggle:focus-ring'
 const knob = 'size-4 rounded-infinite bg-primary transition-transform group-has-checked/toggle:translate-x-3'
 
 /** On/off switch. Takes effect immediately — use Checkbox when a form is submitted later. */
@@ -38,7 +38,7 @@ export function ToggleCard({ icon, label, description, className = '', ...rest }
     <label
       className={
         'group/toggle flex flex-col gap-2 rounded-card border border-primary-subtle bg-primary p-2 ' +
-        'has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent-indigo ' +
+        'has-focus-visible:focus-ring-border ' +
         'has-disabled:cursor-not-allowed has-disabled:border-disabled has-disabled:bg-disabled ' +
         className
       }

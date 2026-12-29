@@ -36,7 +36,7 @@ export interface WorkspaceRailProps {
   className?: string
 }
 
-const focus = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-indigo'
+const focus = 'focus-visible:focus-ring'
 const roundTool = `flex size-11 shrink-0 items-center justify-center rounded-infinite bg-primary text-secondary shadow-card hover:text-primary ${focus}`
 
 export function WorkspaceRail({

@@ -10,20 +10,24 @@ export interface CheckboxProps extends Omit<ComponentProps<'input'>, 'type' | 'c
   indeterminate?: boolean
   /** Error state: red border, red fill when selected. */
   error?: boolean
-  /** Box size in px. 16 by default; 14 inside table and menu rows. */
+  /** Box size. 16px by default; 14 = the theme's small box for table rows (`--checkbox-size-sm`: 14px in Classic and PayGenix, 16px in Duo). */
   size?: 14 | 16
 }
 
 // Spec: projects/e-approval/components/radio-checkbox-card.md
+// Focus: the theme's halo. An unselected, non-error box also takes `focus-ring-border`,
+// which in Duo turns its border --border-focus (Classic: the same outline).
 const box =
   'flex shrink-0 items-center justify-center rounded-checkbox border text-primary-inverse ' +
-  'group-has-focus-visible:outline-2 group-has-focus-visible:outline-offset-2 group-has-focus-visible:outline-accent-indigo ' +
+  'group-has-focus-visible:focus-ring ' +
   'group-has-checked:border-transparent group-has-indeterminate:border-transparent ' +
   'group-has-disabled:border-disabled group-has-disabled:group-has-checked:border-transparent ' +
   'group-has-disabled:group-has-checked:bg-tertiary group-has-disabled:group-has-indeterminate:border-transparent ' +
   'group-has-disabled:group-has-indeterminate:bg-tertiary'
 const tone = {
-  default: 'border-primary group-has-checked:bg-accent-indigo group-has-indeterminate:bg-accent-indigo',
+  default:
+    'border-primary group-has-checked:bg-accent-indigo group-has-indeterminate:bg-accent-indigo ' +
+    'group-has-[input:focus-visible:not(:checked):not(:indeterminate)]:focus-ring-border',
   error: 'border-danger group-has-checked:bg-danger group-has-indeterminate:bg-danger',
 }
 
@@ -46,7 +50,7 @@ export function Checkbox({ children, labelSide = 'right', indeterminate = false,
     <label className={`group inline-flex items-center gap-2 has-disabled:cursor-not-allowed ${className}`}>
       {labelSide === 'left' && label}
       <input ref={setRef} type="checkbox" aria-invalid={error || undefined} className="sr-only" {...rest} />
-      <span className={`${box} ${size === 14 ? 'size-3.5' : 'size-4'} ${error ? tone.error : tone.default}`}>
+      <span className={`${box} ${size === 14 ? 'size-checkbox-sm' : 'size-4'} ${error ? tone.error : tone.default}`}>
         <svg viewBox="0 0 8 6" className="hidden h-1.5 w-2 group-has-checked:block group-has-indeterminate:hidden" fill="none" aria-hidden="true">
           <path d="M1 3l2 2 4-4" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" />
         </svg>

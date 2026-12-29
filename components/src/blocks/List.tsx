@@ -58,7 +58,7 @@ export function FilterChip({ selected = false, count, className = '', type = 'bu
       aria-pressed={selected}
       className={
         'inline-flex h-7 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-infinite border border-primary-subtle px-3 text-body-small-medium ' +
-        'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-indigo ' +
+        'focus-visible:focus-ring ' +
         (selected ? 'bg-accent-indigo-subtlest text-primary' : 'bg-secondary text-tertiary hover:text-secondary') +
         ` ${className}`
       }
@@ -96,7 +96,7 @@ export function ViewSwitch({ value, onChange, className = '', ...rest }: ViewSwi
       onClick={() => onChange(view)}
       className={
         'flex size-7 items-center justify-center rounded-6 ' +
-        'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-indigo ' +
+        'focus-visible:focus-ring ' +
         (value === view ? 'bg-primary text-primary shadow-sm' : 'text-tertiary hover:text-secondary')
       }
     >

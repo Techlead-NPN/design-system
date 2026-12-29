@@ -42,7 +42,7 @@ export interface TabProps extends ComponentProps<'button'> {
   count?: ReactNode
 }
 
-const focus = 'outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-indigo'
+const focus = 'focus-visible:focus-ring'
 
 export function Tab({ selected = false, size = 28, prefixIcon, suffixIcon, count, className = '', type = 'button', children, ...rest }: TabProps) {
   const variant = useContext(VariantContext)
@@ -83,7 +83,7 @@ export function Tab({ selected = false, size = 28, prefixIcon, suffixIcon, count
       <span
         className={
           `flex items-center gap-1 whitespace-nowrap rounded-6 px-2 text-body-small-medium ${size === 28 ? 'h-7' : 'h-8'} ` +
-          'group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-accent-indigo ' +
+          'group-focus-visible:focus-ring ' +
           (selected ? 'text-accent-indigo' : 'text-secondary group-hover:bg-primary-hover')
         }
       >
