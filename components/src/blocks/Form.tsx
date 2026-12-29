@@ -35,7 +35,7 @@ export function FormSteps({ steps, current, onStepChange }: FormStepsProps) {
               <button
                 type="button"
                 onClick={() => onStepChange(i)}
-                className="flex items-center gap-2 rounded-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-indigo"
+                className="flex items-center gap-2 rounded-6 focus-visible:focus-ring"
               >
                 {content}
               </button>

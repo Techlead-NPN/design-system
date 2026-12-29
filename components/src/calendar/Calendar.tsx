@@ -130,7 +130,7 @@ export function Calendar(props: CalendarProps) {
                   onClick={() => pick(d)}
                   className={`group relative flex h-8 w-9 items-center justify-center outline-none disabled:cursor-not-allowed ${inRange ? 'bg-accent-indigo-subtlest' : ''} ${strip}`}
                 >
-                  <span className={`relative flex size-8 items-center justify-center text-body-small-medium group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-accent-indigo ${pill}`}>
+                  <span className={`relative flex size-8 items-center justify-center text-body-small-medium group-focus-visible:focus-ring ${pill}`}>
                     {d.getDate()}
                   </span>
                 </button>

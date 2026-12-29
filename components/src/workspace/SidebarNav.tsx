@@ -45,8 +45,8 @@ function Row({
   item, selected, expanded, linkComponent: Link = 'a', onClick,
 }: { item: NavItem; selected: boolean; expanded?: boolean; linkComponent?: ElementType; onClick: () => void }) {
   const className =
-    'flex h-7 min-w-0 flex-1 items-center gap-2 rounded-4 p-1 text-left outline-none ' +
-    'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-indigo ' +
+    'flex h-7 min-w-0 flex-1 items-center gap-2 rounded-4 p-1 text-left ' +
+    'focus-visible:focus-ring ' +
     (selected
       ? 'bg-accent-indigo-subtlest text-body-small-semibold text-accent-indigo'
       : 'text-body-small-medium text-secondary hover:bg-primary-hover')

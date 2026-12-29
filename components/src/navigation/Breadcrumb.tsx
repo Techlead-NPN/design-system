@@ -34,7 +34,7 @@ export function Breadcrumb({ items, icon, className = '' }: BreadcrumbProps) {
                   <a
                     href={item.href}
                     onClick={item.onClick}
-                    className="block truncate rounded-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-indigo"
+                    className="block truncate rounded-4 focus-visible:focus-ring"
                   >
                     {item.label}
                   </a>

@@ -16,7 +16,7 @@ export function FloatingActionButton({ className = '', type = 'button', children
       className={
         'inline-flex size-10 shrink-0 items-center justify-center rounded-infinite shadow-md ' +
         'bg-accent-indigo text-primary-inverse enabled:hover:bg-accent-indigo-bolder ' +
-        'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-indigo ' +
+        'focus-visible:focus-ring ' +
         'disabled:cursor-not-allowed disabled:bg-disabled disabled:text-disabled ' +
         className
       }

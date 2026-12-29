@@ -76,7 +76,7 @@ export interface WorkspaceShellProps {
   className?: string
 }
 
-const focusRing = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-indigo'
+const focusRing = 'focus-visible:focus-ring'
 
 /** The frame every internal app's screens sit in: sidebar with the app switcher, header and content card. */
 export function WorkspaceShell(props: WorkspaceShellProps) {

@@ -43,7 +43,7 @@ export function ItemRow({ title, meta, leading, trailing, onClick, 'aria-label':
   return (
     <li className={className} {...rest}>
       {onClick ? (
-        <button type="button" onClick={onClick} aria-label={ariaLabel} className={`${rowLayout} hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-indigo`}>
+        <button type="button" onClick={onClick} aria-label={ariaLabel} className={`${rowLayout} hover:bg-primary-hover focus-visible:focus-ring`}>
           {content}
         </button>
       ) : (

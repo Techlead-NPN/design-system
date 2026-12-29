@@ -17,7 +17,7 @@ export interface CheckboxProps extends Omit<ComponentProps<'input'>, 'type' | 'c
 // Spec: projects/e-approval/components/radio-checkbox-card.md
 const box =
   'flex shrink-0 items-center justify-center rounded-checkbox border text-primary-inverse ' +
-  'group-has-focus-visible:outline-2 group-has-focus-visible:outline-offset-2 group-has-focus-visible:outline-accent-indigo ' +
+  'group-has-focus-visible:focus-ring ' +
   'group-has-checked:border-transparent group-has-indeterminate:border-transparent ' +
   'group-has-disabled:border-disabled group-has-disabled:group-has-checked:border-transparent ' +
   'group-has-disabled:group-has-checked:bg-tertiary group-has-disabled:group-has-indeterminate:border-transparent ' +

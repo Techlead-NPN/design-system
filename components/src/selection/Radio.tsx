@@ -12,7 +12,7 @@ export interface RadioProps extends Omit<ComponentProps<'input'>, 'type' | 'chil
 // Spec: projects/e-approval/components/radio-checkbox-card.md
 const circle =
   'flex size-4 items-center justify-center rounded-infinite border ' +
-  'group-has-focus-visible/radio:outline-2 group-has-focus-visible/radio:outline-offset-2 group-has-focus-visible/radio:outline-accent-indigo ' +
+  'group-has-focus-visible/radio:focus-ring ' +
   'group-has-checked/radio:border-transparent ' +
   'group-has-disabled/radio:border-disabled group-has-disabled/radio:group-has-checked/radio:border-transparent ' +
   'group-has-disabled/radio:group-has-checked/radio:bg-tertiary'

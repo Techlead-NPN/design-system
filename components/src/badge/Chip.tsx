@@ -15,19 +15,19 @@ export interface ChipProps extends ComponentProps<'button'> {
 }
 
 // Spec: projects/e-approval/components/chips-tag-badge.md
+// Focus comes from the theme (see Button.tsx): Secondary has a visible edge, so it takes `focus-ring-bordered`.
 const base =
   'inline-flex h-5 shrink-0 items-center gap-1 whitespace-nowrap px-1.5 text-body-small-regular ' +
-  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-indigo ' +
   'disabled:cursor-not-allowed disabled:text-disabled'
 
 const styles: Record<ChipHierarchy, { rest: string; selected: string }> = {
   primary: {
-    rest: 'bg-secondary text-primary enabled:hover:bg-primary-hover disabled:bg-disabled',
-    selected: 'bg-accent-indigo text-primary-inverse disabled:bg-disabled',
+    rest: 'bg-secondary text-primary focus-visible:focus-ring enabled:hover:bg-primary-hover disabled:bg-disabled',
+    selected: 'bg-accent-indigo text-primary-inverse focus-visible:focus-ring disabled:bg-disabled',
   },
   secondary: {
-    rest: 'bg-primary text-primary inset-ring inset-ring-primary enabled:hover:inset-ring-primary-bolder disabled:bg-transparent disabled:inset-ring-disabled',
-    selected: 'bg-primary text-accent-indigo inset-ring inset-ring-accent-indigo disabled:bg-transparent disabled:inset-ring-disabled',
+    rest: 'bg-primary text-primary focus-visible:focus-ring-bordered inset-ring inset-ring-primary enabled:hover:inset-ring-primary-bolder disabled:bg-transparent disabled:inset-ring-disabled',
+    selected: 'bg-primary text-accent-indigo focus-visible:focus-ring-bordered inset-ring inset-ring-accent-indigo disabled:bg-transparent disabled:inset-ring-disabled',
   },
 }
 

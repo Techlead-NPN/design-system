@@ -19,7 +19,7 @@ export interface RailNavProps {
 const contains = (item: NavItem, id?: string): boolean =>
   id != null && (item.id === id || (item.children ?? []).some((c) => contains(c, id)))
 
-const focus = 'outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-indigo'
+const focus = 'focus-visible:focus-ring'
 // Rail icons render at 18px whatever size the app passes.
 const iconBox = 'flex size-[18px] shrink-0 items-center justify-center [&_svg]:size-[18px]'
 

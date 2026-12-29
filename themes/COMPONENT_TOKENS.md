@@ -36,7 +36,7 @@ Sources: every `.tsx` file in [`../components/src/`](../components/src/) (2026-1
 
 Components don't write a focus style themselves: they use the theme's `focus-ring` utility (`focus-visible:focus-ring`, `focus-within:focus-ring`). Classic and PayGenix keep the 2px `outline-focus` outline with a 2px gap. Duo draws a 3px `ring-focus-halo` halo right against the control, no gap. `focus-ring-bordered` adds Duo's 1px `--border-focus` edge, for controls whose edge changes on focus (Outline Default and Ghost buttons); in Classic it is the same as `focus-ring`. Fields turn their own edge `inset-ring-focus`, or keep it red in the error state.
 
-Using it today: Button, IconButton, TextInput, TextArea, Dropdown. Still on their own outline (to move in a follow-up): Chip, Checkbox, RadioCard, Toggle, Tabs, Breadcrumb, Calendar, FloatingActionButton, `workspace/*`, `blocks/*`.
+Using it today (0.20.1): every component. `focus-ring-bordered`: Outline Default and Ghost buttons and icon buttons, outlined (Secondary) chips. Plain `focus-ring`: everything else, including controls drawn with a CSS `border` (Checkbox, Radio, RadioCard, ToggleCard, launcher tiles, list filter chips): the bordered edge is an inset ring, so on those it would draw a second line inside the border. To give them the edge, their border would first have to become an inset ring like the fields'.
 
 Each token goes into both theme files, so `npm run check-themes` keeps them in step. PayGenix gets Classic's values.
 

@@ -68,7 +68,7 @@ export function StatTile({ value, label, tone = 'neutral', variant = 'default', 
     <button
       type={type}
       onClick={onClick}
-      className={`${box} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-indigo ${className}`}
+      className={`${box} focus-visible:focus-ring ${className}`}
       {...rest}
     >
       {content}

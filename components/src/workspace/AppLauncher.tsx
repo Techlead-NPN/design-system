@@ -38,7 +38,7 @@ export function AppLauncher({
                 className={
                   'relative flex h-40 w-full flex-col items-center justify-center gap-4 rounded-12 border border-primary-subtle bg-primary ' +
                   'hover:border-primary hover:shadow-md ' +
-                  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-indigo'
+                  'focus-visible:focus-ring'
                 }
               >
                 {app.id === mostUsedAppId && (
