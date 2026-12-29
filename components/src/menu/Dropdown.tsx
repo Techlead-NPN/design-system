@@ -156,9 +156,10 @@ export function Dropdown(props: DropdownProps) {
                 selected={!props.multiple && isSelected}
                 leading={
                   props.multiple ? (
-                    // Visual only: the row itself is the control.
-                    <span className="pointer-events-none flex" aria-hidden="true">
-                      <Checkbox checked={isSelected} readOnly tabIndex={-1} disabled={o.disabled} />
+                    // Visual only: the row itself is the control. The theme's small box (Classic 14px,
+                    // Duo 16px), centred in the 16px leading slot. Spec: projects/e-approval/components/menu-item.md
+                    <span className="pointer-events-none flex size-4 items-center justify-center" aria-hidden="true">
+                      <Checkbox size={14} checked={isSelected} readOnly tabIndex={-1} disabled={o.disabled} />
                     </span>
                   ) : (
                     o.icon
