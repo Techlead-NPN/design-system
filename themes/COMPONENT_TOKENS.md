@@ -25,7 +25,7 @@ Sources: every `.tsx` file in [`../components/src/`](../components/src/) (2026-1
 | `--card-shadow` | `shadow-card` | Shell content card | none | `shadow-xs` (new: 0 2px 8px, 3% black) | B/Elevation/Soft |
 | `--popover-radius` | `rounded-popover` | Menu panel, Dropdown list, Calendar card | 8px | 12px | B/Select (12px family) |
 | `--checkbox-radius` | `rounded-checkbox` | Checkbox | 4px | 6px | B/Checkbox |
-| `--checkbox-size-sm` (0.21.0) | `size-checkbox-sm` | Checkbox `size={14}` (table rows) | 14px | 16px: one checkbox size in Duo (at 14px, 6px corners read almost like a radio) | Duo Components B/Checkbox |
+| `--checkbox-size-sm` (0.21.0) | `size-checkbox-sm` | Checkbox `size={14}` (table rows, multi-select Dropdown rows since 0.21.1) | 14px | 16px: one checkbox size in Duo (at 14px, 6px corners read almost like a radio) | Duo Components B/Checkbox |
 | `--table-row-height` (exists) | `h-table-row` | Table rows | 36px | 48px (draft row 61px) | B/PRTable/Row |
 
 ### Focus tokens (0.20.0)
